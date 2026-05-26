@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Dashboard</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">✦</div>
+      <h1>TaskFlow</h1>
+      <span>Gestor de Tareas</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/" class="active">
+        <span class="nav-icon">◈</span> Dashboard
+      </a>
+      <a href="/tasks/new">
+        <span class="nav-icon">+</span> Nueva tarea
+      </a>
+      <a href="/?filter=pending">
+        <span class="nav-icon">○</span> Pendientes
+      </a>
+      <a href="/?filter=in-progress">
+        <span class="nav-icon">◑</span> En progreso
+      </a>
+      <a href="/?filter=done">
+        <span class="nav-icon">●</span> Completadas
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <p>v1.0.0 — MVC App</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <h2>Dashboard</h2>
+        <p><%= tasks.length %> tarea<%= tasks.length !== 1 ? 's' : '' %> encontrada<%= tasks.length !== 1 ? 's' : '' %></p>
+      </div>
+      <a href="/tasks/new" class="btn btn-primary">
+        <span>+</span> Nueva tarea
+      </a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-label">Total</div>
+        <div class="stat-num"><%= stats.total %></div>
+      </div>
+      <div class="stat-card pending">
+        <div class="stat-label">Pendientes</div>
+        <div class="stat-num"><%= stats.pending %></div>
+      </div>
+      <div class="stat-card progress">
+        <div class="stat-label">En progreso</div>
+        <div class="stat-num"><%= stats.inProgress %></div>
+      </div>
+      <div class="stat-card done">
+        <div class="stat-label">Completadas</div>
+        <div class="stat-num"><%= stats.done %></div>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar tareas..."
+          value="<%= search %>"
+          onkeyup="handleSearch(this.value)"
+        >
+      </div>
+      <div class="filter-tabs">
+        <a href="/" class="filter-tab <%= filter === 'all' ? 'active' : '' %>">Todas</a>
+        <a href="/?filter=pending" class="filter-tab <%= filter === 'pending' ? 'active' : '' %>">Pendientes</a>
+        <a href="/?filter=in-progress" class="filter-tab <%= filter === 'in-progress' ? 'active' : '' %>">En progreso</a>
+        <a href="/?filter=done" class="filter-tab <%= filter === 'done' ? 'active' : '' %>">Listas</a>
+      </div>
+    </div>
+
+    <!-- TASK GRID -->
+    <div class="task-grid">
+      <% if (tasks.length === 0) { %>
+        <div class="empty-state">
+          <div class="empty-icon">◈</div>
+          <h3>Sin tareas</h3>
+          <p>No hay tareas que coincidan con tu búsqueda.</p>
+        </div>
+      <% } %>
+      <% tasks.forEach(task => { %>
+        <a
+          href="/tasks/<%= task.id %>"
+          class="task-card status-<%= task.status %> priority-<%= task.priority %>"
+        >
+          <div class="task-card-top">
+            <div class="task-title"><%= task.title %></div>
+            <% if (task.status === 'pending') { %>
+              <span class="badge badge-pending">○ Pendiente</span>
+            <% } else if (task.status === 'in-progress') { %>
+              <span class="badge badge-progress">◑ Progreso</span>
+            <% } else { %>
+              <span class="badge badge-done">● Lista</span>
+            <% } %>
+          </div>
+          <p class="task-desc"><%= task.description || 'Sin descripción.' %></p>
+          <div class="task-card-footer">
+            <div class="task-meta">
+              <span class="badge badge-category"><%= task.category %></span>
+              <% if (task.priority === 'high') { %>
+                <span class="badge badge-high">↑ Alta</span>
+              <% } else if (task.priority === 'medium') { %>
+                <span class="badge badge-medium">→ Media</span>
+              <% } else { %>
+                <span class="badge badge-low">↓ Baja</span>
+              <% } %>
+            </div>
+            <span class="task-date"><%= task.createdAt %></span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </main>
+</div>
+
+<script>
+  let searchTimer;
+  function handleSearch(val) {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (val) params.set('search', val); else params.delete('search');
+      window.location.search = params.toString();
+    }, 400);
+  }
+</script>
+</body>
+</html>

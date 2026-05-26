@@ -1,0 +1,50 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Diseñar wireframes del proyecto",
+      "description": "Crear los wireframes iniciales para la aplicación móvil usando Figma.",
+      "status": "done",
+      "priority": "high",
+      "category": "Diseño",
+      "createdAt": "2025-05-20"
+    },
+    {
+      "id": 2,
+      "title": "Configurar base de datos",
+      "description": "Instalar y configurar PostgreSQL con las tablas necesarias para el proyecto.",
+      "status": "in-progress",
+      "priority": "high",
+      "category": "Backend",
+      "createdAt": "2025-05-22"
+    },
+    {
+      "id": 3,
+      "title": "Revisar pull requests del equipo",
+      "description": "Revisar y aprobar los PRs pendientes en el repositorio de GitHub.",
+      "status": "pending",
+      "priority": "medium",
+      "category": "Equipo",
+      "createdAt": "2025-05-24"
+    },
+    {
+      "id": 4,
+      "title": "Escribir tests unitarios",
+      "description": "Agregar cobertura de tests para los módulos de autenticación y usuarios.",
+      "status": "pending",
+      "priority": "low",
+      "category": "Backend",
+      "createdAt": "2025-05-25"
+    },
+    {
+      "id": 5,
+      "title": "Optimizar consultas SQL",
+      "description": "Analizar y mejorar el rendimiento de las consultas más lentas detectadas.",
+      "status": "in-progress",
+      "priority": "medium",
+      "category": "Backend",
+      "createdAt": "2025-05-26"
+    }
+  ],
+  "nextId": 6
+}

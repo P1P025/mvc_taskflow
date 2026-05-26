@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — <%= task.title %></title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">✦</div>
+      <h1>TaskFlow</h1>
+      <span>Gestor de Tareas</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/"><span class="nav-icon">◈</span> Dashboard</a>
+      <a href="/tasks/new"><span class="nav-icon">+</span> Nueva tarea</a>
+      <a href="/?filter=pending"><span class="nav-icon">○</span> Pendientes</a>
+      <a href="/?filter=in-progress"><span class="nav-icon">◑</span> En progreso</a>
+      <a href="/?filter=done"><span class="nav-icon">●</span> Completadas</a>
+    </nav>
+    <div class="sidebar-footer"><p>v1.0.0 — MVC App</p></div>
+  </aside>
+
+  <main class="main">
+    <a href="/" class="back-link">← Volver al dashboard</a>
+
+    <div class="detail-layout">
+      <!-- MAIN CONTENT -->
+      <div class="detail-card">
+        <div class="detail-badges" style="margin-bottom:20px;">
+          <% if (task.status === 'pending') { %>
+            <span class="badge badge-pending">○ Pendiente</span>
+          <% } else if (task.status === 'in-progress') { %>
+            <span class="badge badge-progress">◑ En progreso</span>
+          <% } else { %>
+            <span class="badge badge-done">● Completada</span>
+          <% } %>
+          <% if (task.priority === 'high') { %>
+            <span class="badge badge-high">↑ Prioridad alta</span>
+          <% } else if (task.priority === 'medium') { %>
+            <span class="badge badge-medium">→ Prioridad media</span>
+          <% } else { %>
+            <span class="badge badge-low">↓ Prioridad baja</span>
+          <% } %>
+          <span class="badge badge-category"><%= task.category %></span>
+        </div>
+
+        <h2 class="detail-title"><%= task.title %></h2>
+        <p class="detail-desc">
+          <%= task.description || 'Esta tarea no tiene descripción.' %>
+        </p>
+
+        <div class="detail-section-label">Información</div>
+        <div class="detail-meta-item">
+          <span class="meta-key">ID</span>
+          <span>#<%= task.id %></span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="meta-key">Creada</span>
+          <span><%= task.createdAt %></span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="meta-key">Categoría</span>
+          <span><%= task.category %></span>
+        </div>
+      </div>
+
+      <!-- SIDEBAR ACTIONS -->
+      <div>
+        <div class="detail-card">
+          <div class="detail-section-label" style="margin-top:0">Acciones</div>
+          <div class="detail-actions" style="margin-top:16px;">
+            <a href="/tasks/<%= task.id %>/edit" class="btn btn-primary" style="justify-content:center;">
+              ✎ Editar tarea
+            </a>
+
+            <!-- Cambio rápido de estado -->
+            <% if (task.status !== 'done') { %>
+              <form action="/tasks/<%= task.id %>?_method=PUT" method="POST">
+                <input type="hidden" name="title"       value="<%= task.title %>">
+                <input type="hidden" name="description" value="<%= task.description %>">
+                <input type="hidden" name="priority"    value="<%= task.priority %>">
+                <input type="hidden" name="category"    value="<%= task.category %>">
+                <input type="hidden" name="status"      value="done">
+                <button type="submit" class="btn btn-ghost" style="width:100%;justify-content:center;">
+                  ● Marcar como lista
+                </button>
+              </form>
+            <% } %>
+
+            <% if (task.status !== 'in-progress') { %>
+              <form action="/tasks/<%= task.id %>?_method=PUT" method="POST">
+                <input type="hidden" name="title"       value="<%= task.title %>">
+                <input type="hidden" name="description" value="<%= task.description %>">
+                <input type="hidden" name="priority"    value="<%= task.priority %>">
+                <input type="hidden" name="category"    value="<%= task.category %>">
+                <input type="hidden" name="status"      value="in-progress">
+                <button type="submit" class="btn btn-ghost" style="width:100%;justify-content:center;">
+                  ◑ Marcar en progreso
+                </button>
+              </form>
+            <% } %>
+
+            <button onclick="openConfirm()" class="btn btn-danger" style="width:100%;justify-content:center;">
+              ✕ Eliminar tarea
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">⚠</div>
+    <h3>¿Eliminar tarea?</h3>
+    <p>Esta acción no se puede deshacer. La tarea "<%= task.title %>" será eliminada permanentemente.</p>
+    <div class="confirm-actions">
+      <button onclick="closeConfirm()" class="btn btn-ghost">Cancelar</button>
+      <form action="/tasks/<%= task.id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openConfirm()  { document.getElementById('confirmOverlay').classList.add('show'); }
+  function closeConfirm() { document.getElementById('confirmOverlay').classList.remove('show'); }
+  document.getElementById('confirmOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeConfirm();
+  });
+</script>
+</body>
+</html>

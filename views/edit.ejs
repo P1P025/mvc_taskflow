@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Editar Tarea</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">✦</div>
+      <h1>TaskFlow</h1>
+      <span>Gestor de Tareas</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/"><span class="nav-icon">◈</span> Dashboard</a>
+      <a href="/tasks/new"><span class="nav-icon">+</span> Nueva tarea</a>
+      <a href="/?filter=pending"><span class="nav-icon">○</span> Pendientes</a>
+      <a href="/?filter=in-progress"><span class="nav-icon">◑</span> En progreso</a>
+      <a href="/?filter=done"><span class="nav-icon">●</span> Completadas</a>
+    </nav>
+    <div class="sidebar-footer"><p>v1.0.0 — MVC App</p></div>
+  </aside>
+
+  <main class="main">
+    <a href="/tasks/<%= task.id %>" class="back-link">← Volver al detalle</a>
+
+    <div class="page-header">
+      <div>
+        <h2>Editar Tarea</h2>
+        <p>ID #<%= task.id %> · Creada el <%= task.createdAt %></p>
+      </div>
+    </div>
+
+    <div class="form-container">
+      <div class="form-card">
+        <% if (error) { %>
+          <div class="error-msg">⚠ <%= error %></div>
+        <% } %>
+
+        <form action="/tasks/<%= task.id %>?_method=PUT" method="POST">
+          <div class="form-group">
+            <label class="form-label">Título *</label>
+            <input
+              type="text"
+              name="title"
+              class="form-control"
+              value="<%= task.title %>"
+              required
+              autofocus
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Descripción</label>
+            <textarea name="description" class="form-control"><%= task.description %></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Estado</label>
+              <select name="status" class="form-control">
+                <option value="pending"     <%= task.status === 'pending'     ? 'selected' : '' %>>○ Pendiente</option>
+                <option value="in-progress" <%= task.status === 'in-progress' ? 'selected' : '' %>>◑ En progreso</option>
+                <option value="done"        <%= task.status === 'done'        ? 'selected' : '' %>>● Completada</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prioridad</label>
+              <select name="priority" class="form-control">
+                <option value="high"   <%= task.priority === 'high'   ? 'selected' : '' %>>↑ Alta</option>
+                <option value="medium" <%= task.priority === 'medium' ? 'selected' : '' %>>→ Media</option>
+                <option value="low"    <%= task.priority === 'low'    ? 'selected' : '' %>>↓ Baja</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Categoría</label>
+              <select name="category" class="form-control">
+                <% ['General','Backend','Frontend','Diseño','Equipo','DevOps'].forEach(cat => { %>
+                  <option value="<%= cat %>" <%= task.category === cat ? 'selected' : '' %>><%= cat %></option>
+                <% }) %>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">✦ Guardar cambios</button>
+            <a href="/tasks/<%= task.id %>" class="btn btn-ghost">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
